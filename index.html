@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111313">
+  <meta name="description" content="Turn any flag into a waving emoji with a transparent background.">
+  <title>Flag Emoji Maker</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="zip.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4m0 1c5-5 9 4 15 0v11c-6 4-10-5-15 0"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 16v3a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="top-inner">
+      <span class="brand"><span class="brand-mark"><svg><use href="#flag"/></svg></span> Flag Emoji Maker</span>
+      <span class="privacy"><svg><use href="#lock"/></svg> Images stay on your device</span>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Make a flag emoji<span>.</span></h1>
+      <p>Turn one flag or a whole folder into waving emojis with transparent backgrounds.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel source" aria-labelledby="source-title">
+        <h2 id="source-title">Flag artwork</h2>
+        <div class="drop" id="drop">
+          <span class="upload-mark"><svg><use href="#upload"/></svg></span>
+          <strong>Drop your flags here</strong>
+          <span class="formats">PNG, SVG, JPG or WebP</span>
+          <div class="pick-actions">
+            <button type="button" class="choose" id="choose">Choose images</button>
+            <button type="button" class="choose" id="choose-folder">Choose folder</button>
+          </div>
+          <input type="file" id="file" accept=".png,.svg,.jpg,.jpeg,.webp,image/png,image/svg+xml,image/jpeg,image/webp" multiple hidden>
+          <input type="file" id="folder" webkitdirectory multiple hidden>
+        </div>
+        <div class="file-row">
+          <img id="thumbnail" src="latveria.png" alt="">
+          <div class="file-details"><strong id="filename">Latveria</strong><span id="file-info">Example flag</span></div>
+        </div>
+        <div class="batch-summary" id="batch-summary" hidden>
+          <strong id="batch-count"></strong>
+          <button id="clear" class="text-button" type="button">Clear selection</button>
+        </div>
+        <div class="batch-progress" id="batch-progress" hidden>
+          <progress id="progress" aria-label="Batch conversion progress"></progress>
+          <button id="cancel" class="text-button" type="button">Cancel</button>
+        </div>
+        <p id="status" role="status" hidden></p>
+      </section>
+      <section class="panel result" aria-labelledby="result-title">
+        <div class="panel-head"><h2 id="result-title">Emoji preview</h2><span id="dimensions">512 × 512 px</span></div>
+        <div class="preview"><canvas id="emoji" width="512" height="512" role="img" aria-label="Waving Latveria flag emoji"></canvas></div>
+        <div class="export">
+          <fieldset>
+            <legend>PNG size</legend>
+            <div class="sizes">
+              <label><input type="radio" name="size" value="128"><span>128</span></label>
+              <label><input type="radio" name="size" value="256"><span>256</span></label>
+              <label><input type="radio" name="size" value="512" checked><span>512</span></label>
+            </div>
+          </fieldset>
+          <button type="button" id="download" class="download" disabled><svg><use href="#download-icon"/></svg> Download PNG</button>
+        </div>
+        <button type="button" id="download-zip" class="download batch-download" hidden><svg><use href="#download-icon"/></svg> Download ZIP</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
